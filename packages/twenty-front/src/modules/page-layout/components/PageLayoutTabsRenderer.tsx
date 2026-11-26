@@ -28,7 +28,6 @@ import { ScrollWrapper } from '@/ui/utilities/scroll/components/ScrollWrapper';
 import { useAtomComponentStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomComponentStateValue';
 import { styled } from '@linaria/react';
 import { isDefined } from 'twenty-shared/utils';
-import { MOBILE_VIEWPORT, themeCssVariables } from 'twenty-ui/theme';
 import { PageLayoutType } from '~/generated-metadata/graphql';
 
 const StyledRoot = styled.div`
@@ -115,13 +114,7 @@ const StyledScrollWrapperContainer = styled.div`
     container-type: size;
   }
 
-  // Reserve the floating mobile navigation bar's footprint.
-  @media (max-width: ${MOBILE_VIEWPORT}px) {
-    .page-layout-scroll-wrapper {
-      box-sizing: border-box;
-      padding-bottom: ${themeCssVariables.spacing[20]};
-    }
-  }
+  // Hamania: the mobile tab bar sits in the layout flow, so the page needs no bottom padding.
 
   @media print {
     min-height: auto;
